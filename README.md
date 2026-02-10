@@ -1,4 +1,6 @@
-# holded-mcp-server
+# Pacioli
+
+> En honor a **Luca Pacioli** (1447–1517), fraile franciscano y matemático italiano, considerado el padre de la contabilidad moderna. En 1494 publicó *Summa de arithmetica, geometria, proportioni et proportionalita*, donde describió por primera vez de forma sistemática la partida doble — el sistema que sigue siendo la base de toda la contabilidad mundial cinco siglos después.
 
 MCP Server para Holded + Skill PGC Español
 

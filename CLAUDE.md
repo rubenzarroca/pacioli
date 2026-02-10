@@ -1,5 +1,7 @@
 # Pacioli — Holded MCP Server + Skill PGC
 
+> Nombrado en honor a **Luca Pacioli** (1447–1517), padre de la contabilidad por partida doble.
+
 ## Qué es esto
 MCP server read-only (stdio) que conecta Claude Code con la API de Holded.
 Acompañado de una skill del Plan General Contable español (PGC 2007).
