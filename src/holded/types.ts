@@ -1,9 +1,11 @@
 export interface HoldedAccount {
   id: string;
-  code: string;
+  num: number;
   name: string;
-  type?: string;
+  color?: string;
   group?: string;
+  debit?: number;
+  credit?: number;
   balance?: number;
 }
 

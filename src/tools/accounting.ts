@@ -21,7 +21,7 @@ export function registerTools(server: McpServer, client: HoldedClient): void {
       try {
         const accounts = await client.getAccounts();
         const filtered = group
-          ? accounts.filter((a) => a.code.startsWith(group))
+          ? accounts.filter((a) => String(a.num).startsWith(group))
           : accounts;
         return {
           content: [
