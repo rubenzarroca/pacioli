@@ -33,6 +33,8 @@ Crea un fichero `.env` en la raíz del proyecto:
 HOLDED_API_KEY=tu_key
 ```
 
+> **Nota**: El servidor lee la API key de la variable de entorno `HOLDED_API_KEY`. Si usas `mcp.json` para configurar Claude Code, la key se pasa directamente via `env`. El fichero `.env` es útil para desarrollo y pruebas manuales (`node --env-file=.env dist/index.js`).
+
 ### 2. Registrar el servidor en Claude Code
 
 Añade la siguiente entrada a `~/.claude/mcp.json`:
@@ -64,14 +66,17 @@ cp -r skills/pgc-espanol/ ~/.claude/skills/pgc-espanol/
 | Tool | Descripción | Parámetros |
 |------|-------------|------------|
 | `holded_list_accounts` | Lista las cuentas del Plan General Contable configuradas en Holded | `group?` (string): Grupo PGC (1-9) para filtrar por primer dígito |
-| `holded_list_daily_ledger` | Obtiene los asientos del libro diario | `startDate?` (string): YYYY-MM-DD, `endDate?` (string): YYYY-MM-DD |
-| `holded_list_documents` | Lista documentos de facturación por tipo | `docType` (enum): invoice, salesreceipt, creditnote, salesorder, proform, waybill, estimate, purchase, purchaseorder, purchaserefund; `startDate?`, `endDate?`, `contactId?` |
+| `holded_list_daily_ledger` | Obtiene los asientos del libro diario | `startDate?` (string): YYYY-MM-DD, `endDate?` (string): YYYY-MM-DD, `accountNumber?` (string) |
+| `holded_list_documents` | Lista documentos de facturación por tipo | `docType` (enum): invoice, salesreceipt, creditnote, salesorder, proform, waybill, estimate, purchase, purchaseorder, purchaserefund; `startDate?`, `endDate?`, `contactId?`, `paid?` (enum 0/1/2), `sort?` (enum created-asc/created-desc) |
 | `holded_get_document` | Obtiene el detalle de un documento por tipo e ID | `docType` (enum), `documentId` (string) |
-| `holded_list_contacts` | Lista todos los contactos (clientes y proveedores) | ninguno |
+| `holded_list_contacts` | Lista todos los contactos (clientes y proveedores) | `type?` (enum client/supplier/debtor/creditor) |
 | `holded_get_contact` | Obtiene el detalle de un contacto por su ID | `contactId` (string) |
 | `holded_list_treasuries` | Lista las cuentas de tesorería (bancos, cajas, etc.) | ninguno |
 | `holded_list_payments` | Lista los pagos registrados | `startDate?` (string): YYYY-MM-DD, `endDate?` (string): YYYY-MM-DD |
 | `holded_get_taxes` | Obtiene la lista de impuestos configurados | ninguno |
+| `holded_get_balance_sheet` | Balance de situación calculado desde cuentas PGC | ninguno |
+| `holded_get_profit_loss` | Cuenta de pérdidas y ganancias | `startDate?`, `endDate?` |
+| `holded_get_vat_summary` | Resumen de IVA soportado/repercutido | `startDate?`, `endDate?` |
 
 ## Ejemplos de uso
 

@@ -9,7 +9,7 @@ Acompañado de una skill del Plan General Contable español (PGC 2007).
 ## Stack
 - Node.js + TypeScript (ESM, target ES2022, module Node16)
 - `@modelcontextprotocol/sdk` v1.26.0 — MCP server
-- `zod@3` — validación de schemas de tools
+- `zod@4` — validación de schemas de tools
 - Build output: `dist/`
 
 ## Arquitectura
@@ -21,6 +21,7 @@ Acompañado de una skill del Plan General Contable español (PGC 2007).
   - `src/tools/accounting.ts` → 2 tools (list_accounts, list_daily_ledger)
   - `src/tools/invoicing.ts` → 5 tools (list_documents, get_document, list_contacts, get_contact, get_taxes)
   - `src/tools/treasury.ts` → 2 tools (list_treasuries, list_payments)
+  - `src/tools/reports.ts` → 3 tools (get_balance_sheet, get_profit_loss, get_vat_summary)
 
 ### Holded Client (`src/holded/`)
 - `client.ts` — Clase HoldedClient. Auth via header `key: <apiKey>`. Timeout 30s. Retry 3x backoff.
