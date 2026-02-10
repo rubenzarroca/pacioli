@@ -36,13 +36,21 @@ export interface HoldedDocument {
   id: string;
   docNumber?: string;
   date: number;
+  dueDate?: number | null;
   contactId?: string;
   contactName?: string;
   currency?: string;
   subtotal: number;
   tax: number;
   total: number;
-  paid?: boolean;
+  status?: number;          // 0=pendiente, 1=cobrada/pagada
+  draft?: boolean | null;
+  notes?: string;
+  tags?: string[];
+  paymentMethodId?: string;
+  paymentsTotal?: number;
+  paymentsPending?: number;
+  paymentsRefunds?: number;
   items?: HoldedDocumentLine[];
   payments?: Array<{ date: number; amount: number }>;
 }
@@ -51,10 +59,13 @@ export interface HoldedContact {
   id: string;
   name: string;
   code?: string;
-  vatnumber?: string; // NIF
+  vatnumber?: string;       // NIF
   email?: string;
   phone?: string;
-  type?: string;
+  mobile?: string;
+  type?: string;            // "client" | "supplier" | "debtor" | "creditor"
+  tradeName?: string;
+  iban?: string;
   billAddress?: {
     address?: string;
     city?: string;
@@ -67,9 +78,13 @@ export interface HoldedContact {
 export interface HoldedTreasury {
   id: string;
   name: string;
-  type?: string;
+  type?: string;            // "bank" | "card" | "cash" | "gateway"
   balance?: number;
+  accountNumber?: number;
   iban?: string;
+  swift?: string | null;
+  treasuryId?: string;
+  treasuryName?: string;
 }
 
 export interface HoldedPayment {
@@ -97,4 +112,6 @@ export interface DateRange {
 
 export interface DocumentFilters extends DateRange {
   contactId?: string;
+  paid?: "0" | "1" | "2";   // 0=pendiente, 1=pagada, 2=parcial
+  sort?: "created-asc" | "created-desc";
 }
