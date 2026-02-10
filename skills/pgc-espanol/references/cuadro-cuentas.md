@@ -54,7 +54,7 @@ Cuentas a 2-3 dígitos más habituales. Naturaleza: D = deudora, A = acreedora.
 | Código | Nombre | Nat. |
 |--------|--------|------|
 | **20** | Inmovilizaciones intangibles | D |
-| 200 | Investigación | D |
+| 200 | Investigación *(gasto del ejercicio; no activable — NRV 6ª)* | D |
 | 201 | Desarrollo | D |
 | 202 | Concesiones administrativas | D |
 | 203 | Propiedad industrial | D |

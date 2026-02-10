@@ -38,6 +38,8 @@ Referencia operativa del Real Decreto 1514/2007 para interpretar datos contables
 
 Los grupos 8 y 9 se usan para operaciones como ajustes por cambio de valor de instrumentos financieros, subvenciones de capital, diferencias de conversión, etc. Se cierran contra cuentas del grupo 1 (13x).
 
+> **Nota**: Este documento se basa en el PGC 2007 (RD 1514/2007), actualizado por el RD 1/2021 (reforma de instrumentos financieros y reconocimiento de ingresos, NIIF 9/15). La mayoría de pymes en Holded aplican el PGC-Pymes (RD 1515/2007), que simplifica los grupos 8 y 9 y las normas de instrumentos financieros. Las diferencias son menores para operaciones habituales.
+
 ---
 
 ## 2. Lógica debe/haber por naturaleza de la cuenta
@@ -91,6 +93,7 @@ Los grupos 8 y 9 se usan para operaciones como ajustes por cambio de valor de in
 | **430** | Clientes | 4 | Deudora | Derecho de cobro por ventas a crédito |
 | **472** | Hacienda Pública, IVA soportado | 4 | Deudora | IVA deducible de compras y gastos |
 | **475** | Hacienda Pública, acreedora por conceptos fiscales | 4 | Acreedora | Deudas con Hacienda (retenciones, pagos fraccionados IS) |
+| **476** | Organismos de la Seguridad Social, acreedores | 4 | Acreedora | Cuotas de SS pendientes de pago |
 | **477** | Hacienda Pública, IVA repercutido | 4 | Acreedora | IVA de ventas pendiente de liquidar |
 | **570** | Caja, euros | 5 | Deudora | Efectivo en caja |
 | **572** | Bancos e instituciones de crédito c/c vista, euros | 5 | Deudora | Saldo en cuentas bancarias |
@@ -98,6 +101,7 @@ Los grupos 8 y 9 se usan para operaciones como ajustes por cambio de valor de in
 | **621** | Arrendamientos y cánones | 6 | Deudora | Alquileres de locales, equipos, licencias |
 | **628** | Suministros | 6 | Deudora | Electricidad, agua, gas, telefonía, internet |
 | **640** | Sueldos y salarios | 6 | Deudora | Nóminas brutas de empleados |
+| **642** | Seguridad Social a cargo de la empresa | 6 | Deudora | Coste de SS patronal |
 | **700** | Ventas de mercaderías | 7 | Acreedora | Ingreso por actividad principal |
 
 ### Cuentas de IVA — Liquidación trimestral
@@ -147,10 +151,23 @@ SIEMPRE usar terminología contable española:
   - Activo no corriente: grupo 2 (neto de amortización 28x y deterioro 29x)
   - Activo corriente: grupo 3 + deudores de grupo 4 + activos de grupo 5
   - Patrimonio neto: subgrupos 10x-13x del grupo 1
-  - Pasivo no corriente: subgrupos 14x-17x del grupo 1
+  - Pasivo no corriente: subgrupos 14x-19x del grupo 1
   - Pasivo corriente: acreedores de grupo 4 + pasivos de grupo 5 + 52x
 - Para la **Cuenta de PyG**: usar grupos 6 y 7.
 - Para ratios financieros: ver `references/formulas.md`.
+
+---
+
+## 4 bis. Esquema de cierre del ejercicio
+
+1. Regularización de existencias (61x/71x contra 3xx)
+2. Reclasificación de deuda LP→CP (trasvase 17x→52x)
+3. Periodificación (48x)
+4. Amortizaciones (68x contra 28x)
+5. Deterioros (69x contra 29x/39x/49x)
+6. Liquidación IVA último período (472/477 contra 4750/4700)
+7. Cierre de grupos 6 y 7 contra 129 (Resultado del ejercicio)
+8. Distribución del resultado (129 contra 120/526/57x)
 
 ---
 

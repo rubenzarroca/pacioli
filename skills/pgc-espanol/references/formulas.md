@@ -57,7 +57,7 @@ Detalle:
 − Gastos de personal (64x)
 − Otros gastos de explotación (62x + 63x + 65x)
 − Amortización del inmovilizado (68x)
-− Deterioro y resultado por enajenaciones del inmovilizado (69x − 79x ± 67x − 77x)
+± Deterioro y resultado por enajenaciones del inmovilizado (+77x − 67x − 69x + 79x)
 = Resultado de explotación
 ```
 
@@ -127,7 +127,7 @@ Margen BDI = Resultado del ejercicio / Ventas netas × 100
 
 ```
 Resultado financiero = Ingresos financieros (76x) − Gastos financieros (66x)
-                       ± Variación valor razonable instrumentos financieros (663-763)
+                       ± Resultado por operaciones con partes vinculadas (663/763)
                        ± Diferencias de cambio (668-768)
 ```
 
@@ -364,6 +364,25 @@ Fondo de maniobra = (Patrimonio neto + Pasivo no corriente) − Activo no corrie
 
 **Gráfico recomendado**: Gráfico de barras apiladas horizontales enfrentadas: AC (desglosado en existencias, deudores, tesorería) vs PC (desglosado en proveedores, deudas financieras c/p, otras). El gap visual es el fondo de maniobra.
 
+### Necesidades Operativas de Fondos (NOF)
+
+```
+NOF = Activo corriente operativo − Pasivo corriente operativo
+    = (Existencias 3xx + Clientes 43x + Deudores 44x) − (Proveedores 40x + Acreedores 41x + HP acreedora 475/477)
+```
+
+**Qué mide**: El capital que necesita el ciclo operativo del negocio, independiente de la financiación.
+**Interpretación**: Si NOF > Fondo de Maniobra → la empresa necesita financiación externa para su operativa.
+
+| Sector | NOF típico (% sobre ventas) |
+|--------|-----------------------------|
+| Comercio | 15-25% |
+| Industria | 20-35% |
+| Servicios | 5-15% |
+| SaaS | < 5% (cobro anticipado) |
+
+**Gráfico recomendado**: Barras apiladas comparando NOF vs Fondo de Maniobra por trimestre.
+
 ---
 
 ## 5. Períodos medios (ciclo de caja)
@@ -499,8 +518,9 @@ El análisis vertical expresa cada partida del balance como porcentaje del total
 
 ```
 % Activo no corriente = Activo no corriente / Activo total × 100
-  % Inmovilizado intangible = (20x − 28x) / Activo total × 100
-  % Inmovilizado material = (21x − 28x) / Activo total × 100
+  % Inmovilizado intangible = (20x − 280) / Activo total × 100
+  % Inmovilizado material = (21x − 281) / Activo total × 100
+  % Inversiones inmobiliarias = (22x − 282) / Activo total × 100
   % Inversiones financieras L/P = (24x + 25x) / Activo total × 100
   % Activos por impuesto diferido = 474 / Activo total × 100
 
