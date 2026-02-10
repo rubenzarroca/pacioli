@@ -42,7 +42,7 @@ export function registerTools(server: McpServer, client: HoldedClient): void {
     "holded_list_daily_ledger",
     {
       description:
-        "Obtiene los asientos del libro diario de Holded. Opcionalmente filtra por rango de fechas.",
+        "Obtiene los asientos del libro diario de Holded. Opcionalmente filtra por rango de fechas y/o número de cuenta.",
       inputSchema: {
         startDate: z
           .string()
@@ -52,13 +52,22 @@ export function registerTools(server: McpServer, client: HoldedClient): void {
           .string()
           .optional()
           .describe("Fecha de fin en formato YYYY-MM-DD"),
+        accountNumber: z
+          .string()
+          .optional()
+          .describe("Número de cuenta para filtrar movimientos (ej: '430', '572')"),
       },
     },
-    async ({ startDate, endDate }) => {
+    async ({ startDate, endDate, accountNumber }) => {
       try {
         const data = await client.getDailyLedger(startDate, endDate);
+        const filtered = accountNumber
+          ? data.filter(entry =>
+              entry.lines.some(line => line.account.startsWith(accountNumber))
+            )
+          : data;
         return {
-          content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+          content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
         };
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);

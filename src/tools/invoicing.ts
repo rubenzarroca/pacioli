@@ -35,14 +35,24 @@ export function registerTools(server: McpServer, client: HoldedClient): void {
           .string()
           .optional()
           .describe("ID del contacto para filtrar documentos"),
+        paid: z
+          .enum(["0", "1", "2"])
+          .optional()
+          .describe("Filtrar por estado de pago: 0=pendiente, 1=pagada, 2=parcialmente pagada"),
+        sort: z
+          .enum(["created-asc", "created-desc"])
+          .optional()
+          .describe("Ordenar por fecha de creación"),
       },
     },
-    async ({ docType, startDate, endDate, contactId }) => {
+    async ({ docType, startDate, endDate, contactId, paid, sort }) => {
       try {
         const data = await client.getDocuments(docType, {
           startDate,
           endDate,
           contactId,
+          paid,
+          sort,
         });
         return {
           content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
@@ -99,14 +109,20 @@ export function registerTools(server: McpServer, client: HoldedClient): void {
   server.registerTool(
     "holded_list_contacts",
     {
-      description: "Lista todos los contactos (clientes y proveedores) de Holded.",
-      inputSchema: {},
+      description: "Lista todos los contactos (clientes y proveedores) de Holded. Opcionalmente filtra por tipo.",
+      inputSchema: {
+        type: z
+          .enum(["client", "supplier", "debtor", "creditor"])
+          .optional()
+          .describe("Filtrar por tipo de contacto"),
+      },
     },
-    async () => {
+    async ({ type }) => {
       try {
         const data = await client.getContacts();
+        const filtered = type ? data.filter(c => c.type === type) : data;
         return {
-          content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+          content: [{ type: "text", text: JSON.stringify(filtered, null, 2) }],
         };
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
