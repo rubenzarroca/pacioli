@@ -4,6 +4,7 @@ import { registerTools as registerAccountingTools } from "./tools/accounting.js"
 import { registerTools as registerInvoicingTools } from "./tools/invoicing.js";
 import { registerTools as registerTreasuryTools } from "./tools/treasury.js";
 import { registerTools as registerReportsTools } from "./tools/reports.js";
+import { registerTools as registerHealthTools } from "./tools/health.js";
 
 export function createServer(): McpServer {
   const apiKey = process.env.HOLDED_API_KEY;
@@ -25,6 +26,7 @@ export function createServer(): McpServer {
   registerInvoicingTools(server, client);
   registerTreasuryTools(server, client);
   registerReportsTools(server, client);
+  registerHealthTools(server, client);
 
   return server;
 }
